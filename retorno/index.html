@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Autorização do TikTok</title>
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main>
+  <h1>Autorização do TikTok</h1>
+  <p id="msg">Copie o endereço abaixo e cole no terminal, no comando
+    <code>tiktok_uploader.py autorizar --codigo "..."</code>.</p>
+  <span class="caixa" id="url"></span>
+  <button id="copiar" type="button">Copiar endereço</button>
+  <p class="data">Esta página não envia nada a lugar nenhum: o endereço só aparece aqui, no seu navegador.</p>
+</main>
+<script>
+  var url = window.location.href;
+  var params = new URLSearchParams(window.location.search);
+  document.getElementById("url").textContent = url;
+  if (params.get("error")) {
+    document.getElementById("msg").textContent =
+      "O TikTok devolveu um erro (" + params.get("error") + "). Rode o comando 'autorizar' de novo.";
+  } else if (!params.get("code")) {
+    document.getElementById("msg").textContent =
+      "Esta é a página de retorno da autorização do TikTok. Ela só mostra algo útil logo depois de autorizar.";
+  }
+  document.getElementById("copiar").addEventListener("click", function () {
+    navigator.clipboard.writeText(url).then(function () {
+      document.getElementById("copiar").textContent = "Copiado";
+    });
+  });
+</script>
+</body>
+</html>
